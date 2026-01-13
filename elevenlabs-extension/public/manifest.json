@@ -1,0 +1,342 @@
+{
+  "manifest_version": 3,
+  "name": "AutoFill Assistant",
+  "version": "1.7",
+  "description": "Universal autofill forms with stored data - now supports Relay!",
+  
+  "permissions": [
+    "storage",
+    "scripting", 
+    "tabs",
+    "contextMenus",
+    "notifications",
+    "activeTab"
+  ],
+  
+  "host_permissions": [
+    "<all_urls>",
+    "*://*.vercel.com/*",
+    "*://vercel.com/*",
+    "*://*.elevenlabs.io/*",
+    "*://*.ashbyhq.com/*",
+    "*://jobs.ashbyhq.com/*",
+    "*://*.snowflake.com/*",
+    "*://jobs.snowflake.com/*",
+    "*://careers.snowflake.com/*",
+    "*://*.replit.com/*",
+    "*://*.docker.com/*",
+    "*://*.kraken.com/*",
+    "*://*.chainalysis.com/*",
+    "*://*.openai.com/*",
+    "*://*.cohere.com/*",
+    "*://*.ramp.com/*",
+    "*://*.deel.com/*",
+    "*://*.wistia.com/*",
+    "*://*.mux.com/*",
+    "*://*.render.com/*",
+    "*://*.linear.app/*",
+    "*://linear.app/*",
+    "*://*.eightfold.ai/*",
+    "*://paypal.eightfold.ai/*",
+    "*://careers.qualcomm.com/*",
+    "*://*.qualcomm.com/*",
+    "*://careers.confluent.io/*",
+    "*://*.confluent.io/*"
+  ],
+  
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "AutoFill Assistant"
+  },
+  
+  "background": {
+    "service_worker": "background.js"
+  },
+  
+  "content_scripts": [
+    {
+      "matches": [ "*://careers.confluent.io/*",
+    "*://*.confluent.io/*"],
+      "js": ["content-confluent.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "*://*.vercel.com/careers/*",
+        "*://vercel.com/careers/*"
+      ],
+      "js": ["content-vercel.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": ["*://*.elevenlabs.io/*"],
+      "js": ["content-elevenlabs.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "*://linear.app/careers/*",
+        "*://*.linear.app/careers/*",
+        "*://jobs.ashbyhq.com/*",
+        "*://*.ashbyhq.com/*"
+      ],
+      "js": ["content-linear.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://jobs.ashbyhq.com/confluent*",
+        "*://jobs.ashbyhq.com/Confluent*"
+      ],
+      "js": ["content-confluent.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://jobs.ashbyhq.com/Jasper*",
+        "*://jobs.ashbyhq.com/Jasper%20AI*",
+        "*://jobs.ashbyhq.com/jasper*",
+        "*://*.ashbyhq.com/*jasper*"
+      ],
+      "js": ["content-jasper.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://jobs.ashbyhq.com/ElevenLabs*",
+        "*://jobs.ashbyhq.com/elevenlabs*"
+      ],
+      "js": ["content-ashby-elevenlabs.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://jobs.ashbyhq.com/snowflake*",
+        "*://jobs.ashbyhq.com/Snowflake*"
+      ],
+      "js": ["content-snowflakes.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://jobs.ashbyhq.com/replit*",
+        "*://jobs.ashbyhq.com/Replit*"
+      ],
+      "js": ["content-replit.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://jobs.ashbyhq.com/docker*",
+        "*://jobs.ashbyhq.com/Docker*"
+      ],
+      "js": ["content-docker.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://jobs.ashbyhq.com/wistia*",
+        "*://jobs.ashbyhq.com/Wistia*"
+      ],
+      "js": ["content-wistia.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://jobs.ashbyhq.com/kraken.com*",
+        "*://jobs.ashbyhq.com/kraken.com/*",
+        "*://jobs.ashbyhq.com/Kraken.com*",
+        "*://jobs.ashbyhq.com/Kraken.com/*"
+      ],
+      "js": ["content-kraken.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://jobs.ashbyhq.com/chainalysis*",
+        "*://jobs.ashbyhq.com/Chainalysis*",
+        "*://jobs.ashbyhq.com/chainalysis-careers*",
+        "*://jobs.ashbyhq.com/Chainalysis-careers*"
+      ],
+      "js": ["content-chainalysis.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://jobs.ashbyhq.com/openai*",
+        "*://jobs.ashbyhq.com/OpenAI*"
+      ],
+      "js": ["content-openai.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://jobs.ashbyhq.com/cohere*",
+        "*://jobs.ashbyhq.com/Cohere*"
+      ],
+      "js": ["content-cohere.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://jobs.ashbyhq.com/ramp*",
+        "*://jobs.ashbyhq.com/Ramp*"
+      ],
+      "js": ["content-ramp.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://jobs.ashbyhq.com/Deel*",
+        "*://jobs.ashbyhq.com/deel*"
+      ],
+      "js": ["content-deel.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://jobs.ashbyhq.com/mux*",
+        "*://jobs.ashbyhq.com/Mux*"
+      ],
+      "js": ["content-mux.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://jobs.ashbyhq.com/render*",
+        "*://jobs.ashbyhq.com/Render*"
+      ],
+      "js": ["content-render.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://jobs.ashbyhq.com/hubstaff*",
+        "*://jobs.ashbyhq.com/Hubstaff*"
+      ],
+      "js": ["content-hubstaff.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://jobs.ashbyhq.com/novo*",
+        "*://jobs.ashbyhq.com/Novo*"
+      ],
+      "js": ["content-novo.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://jobs.ashbyhq.com/relayfi*",
+        "*://jobs.ashbyhq.com/Relayfi*"
+      ],
+      "js": ["content-relay.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://jobs.ashbyhq.com/ironclad*",
+        "*://jobs.ashbyhq.com/Ironclad*",
+        "*://jobs.ashbyhq.com/ironcladhq*",
+        "*://jobs.ashbyhq.com/Ironcladhq*"
+      ],
+      "js": ["content-ironclad.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://jobs.ashbyhq.com/craftdocs*",
+        "*://jobs.ashbyhq.com/CraftDocs*",
+        "*://jobs.ashbyhq.com/Craftdocs*"
+      ],
+      "js": ["content-craftdocs.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://careers.confluent.io/*",
+        "*://*.confluent.io/jobs/*",
+        "*://*.confluent.io/careers/*"
+      ],
+      "js": ["content-confluent.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://*.snowflake.com/*",
+        "*://jobs.snowflake.com/*",
+        "*://careers.snowflake.com/*"
+      ],
+      "js": ["content-snowflakes.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "*://paypal.eightfold.ai/*",
+        "*://*.eightfold.ai/*"
+      ],
+      "js": ["content-paypal.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://careers.qualcomm.com/*",
+        "*://*.qualcomm.com/careers*",
+        "*://*.qualcomm.com/job/*",
+        "*://*.qualcomm.com/apply/*"
+      ],
+      "js": ["content-qualcomm.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": ["company-config.json"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+
+  "commands": {
+    "fill-form": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+F"
+      },
+      "description": "Fill current page forms"
+    },
+    "debug-autofill": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+D"
+      },
+      "description": "Run autofill debug diagnostic"
+    }
+  }
+}

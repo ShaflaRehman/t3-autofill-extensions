@@ -1,0 +1,984 @@
+/* src/App.css - Dynamic React Popup Styles with Date Picker, Deel and PayPal Support */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 400px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f8f9fa;
+  color: #2c3e50;
+}
+
+.popup-container {
+  padding: 16px;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+/* Loading State */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  font-size: 16px;
+  color: #6c757d;
+}
+
+/* Message Styles */
+.message {
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-weight: 500;
+  display: block;
+}
+
+.message.success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.message.error {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.message.loading {
+  background: #d1ecf1;
+  color: #0c5460;
+  border: 1px solid #bee5eb;
+}
+
+/* Company Header */
+.company-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.company-header h3 {
+  margin-bottom: 4px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.company-header p {
+  opacity: 0.9;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* Deel specific header styling */
+.company-header.deel-header {
+  background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+}
+
+/* PayPal specific header styling */
+.company-header.paypal-header {
+  background: linear-gradient(135deg, #0070ba 0%, #003087 100%);
+}
+
+/* Form Styles */
+.autofill-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: slideIn 0.3s ease-out;
+}
+
+.field-container label {
+  font-weight: 600;
+  font-size: 14px;
+  color: #34495e;
+  margin-bottom: 4px;
+}
+
+.required {
+  color: #e74c3c;
+  font-weight: 700;
+}
+
+.field-hint {
+  font-size: 11px;
+  color: #666;
+  font-weight: normal;
+  display: block;
+  margin-top: 4px;
+  opacity: 0.8;
+}
+
+/* Input Styles */
+.form-input,
+.form-textarea,
+.form-select {
+  padding: 10px 12px;
+  border: 2px solid #e1e8ed;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  background: white;
+  color: #2c3e50;
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-input:hover,
+.form-textarea:hover,
+.form-select:hover {
+  border-color: #c8d3f0;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 80px;
+  line-height: 1.5;
+}
+
+.form-select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 8px center;
+  background-repeat: no-repeat;
+  background-size: 16px;
+  padding-right: 36px;
+  appearance: none;
+}
+
+/* Date Picker Styles - Enhanced for Deel and PayPal */
+.date-picker {
+  position: relative;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3e%3cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z'/%3e%3c/svg%3e");
+  background-position: right 8px center;
+  background-repeat: no-repeat;
+  background-size: 18px;
+  padding-right: 36px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.date-picker::-webkit-calendar-picker-indicator {
+  position: absolute;
+  right: 8px;
+  color: transparent;
+  background: transparent;
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+  z-index: 2;
+}
+
+.date-picker:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.date-picker:hover {
+  border-color: #8B5CF6;
+  background-color: #fafbff;
+}
+
+/* Deel date picker specific styling */
+.field-container[data-field="visaExpirationDate"] .date-picker {
+  border-color: #6366F1;
+  background-color: #f8faff;
+}
+
+.field-container[data-field="visaExpirationDate"] .date-picker:focus {
+  border-color: #6366F1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+/* PayPal date picker specific styling */
+.field-container[data-field="acknowledgementDate"] .date-picker {
+  border-color: #0070ba;
+  background-color: #f8faff;
+}
+
+.field-container[data-field="acknowledgementDate"] .date-picker:focus {
+  border-color: #0070ba;
+  box-shadow: 0 0 0 3px rgba(0, 112, 186, 0.1);
+}
+
+.field-container[data-field="acknowledgementDate"] .date-picker::-webkit-calendar-picker-indicator {
+  filter: sepia(1) hue-rotate(190deg) brightness(0.8);
+}
+
+/* Radio Group Styles */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.radio-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  background: white;
+  border: 2px solid #e1e8ed;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.radio-option:hover {
+  border-color: #667eea;
+  background: #f8f9ff;
+}
+
+.radio-option input[type="radio"] {
+  margin: 2px 0 0 0;
+  cursor: pointer;
+  min-width: 16px;
+  accent-color: #667eea;
+}
+
+.radio-option label {
+  cursor: pointer;
+  font-weight: 400;
+  flex: 1;
+  margin: 0;
+  line-height: 1.4;
+  font-size: 14px;
+}
+
+.radio-option input[type="radio"]:checked + label {
+  font-weight: 600;
+  color: #667eea;
+}
+
+.radio-option:has(input[type="radio"]:checked) {
+  border-color: #667eea;
+  background: #f8f9ff;
+}
+
+/* Deel specific radio styling */
+.field-container[data-field="workAuthorization"] .radio-option,
+.field-container[data-field="noticePeriod"] .radio-option {
+  border-color: #e5e7eb;
+}
+
+.field-container[data-field="workAuthorization"] .radio-option:hover,
+.field-container[data-field="noticePeriod"] .radio-option:hover {
+  border-color: #6366F1;
+  background: #f8faff;
+}
+
+.field-container[data-field="workAuthorization"] .radio-option:has(input[type="radio"]:checked),
+.field-container[data-field="noticePeriod"] .radio-option:has(input[type="radio"]:checked) {
+  border-color: #6366F1;
+  background: #f8faff;
+}
+
+/* PayPal specific radio styling */
+.field-container[data-field="relatedToPEP"] .radio-option,
+.field-container[data-field="isPEP"] .radio-option,
+.field-container[data-field="relatedToEmployee"] .radio-option,
+.field-container[data-field="previousEmployee"] .radio-option {
+  border-color: #e5e7eb;
+}
+
+.field-container[data-field="relatedToPEP"] .radio-option:hover,
+.field-container[data-field="isPEP"] .radio-option:hover,
+.field-container[data-field="relatedToEmployee"] .radio-option:hover,
+.field-container[data-field="previousEmployee"] .radio-option:hover {
+  border-color: #0070ba;
+  background: #f8faff;
+}
+
+.field-container[data-field="relatedToPEP"] .radio-option:has(input[type="radio"]:checked),
+.field-container[data-field="isPEP"] .radio-option:has(input[type="radio"]:checked),
+.field-container[data-field="relatedToEmployee"] .radio-option:has(input[type="radio"]:checked),
+.field-container[data-field="previousEmployee"] .radio-option:has(input[type="radio"]:checked) {
+  border-color: #0070ba;
+  background: #f8faff;
+}
+
+/* File Input Styles */
+.file-input-container {
+  position: relative;
+  background: white;
+  border: 2px dashed #e1e8ed;
+  border-radius: 6px;
+  padding: 20px;
+  text-align: center;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.file-input-container:hover {
+  border-color: #667eea;
+  background: #f8f9ff;
+}
+
+.form-file-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.file-label {
+  color: #6c757d;
+  font-size: 14px;
+  pointer-events: none;
+  font-weight: 500;
+}
+
+.file-help-text {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #667eea;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.file-input-container:has(.form-file-input:focus) {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* Deel resume file input styling */
+.field-container[data-field="resume"] .file-input-container {
+  border-color: #6366F1;
+  background: #f8faff;
+}
+
+.field-container[data-field="resume"] .file-input-container:hover {
+  border-color: #4F46E5;
+  background: #f0f2ff;
+}
+
+/* PayPal file input styling */
+.paypal-header ~ .autofill-form .field-container[data-field="resume"] .file-input-container {
+  border-color: #0070ba;
+  background: #f8faff;
+}
+
+.paypal-header ~ .autofill-form .field-container[data-field="resume"] .file-input-container:hover {
+  border-color: #005ea6;
+  background: #f0f6ff;
+}
+
+/* Button Styles */
+.action-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #e1e8ed;
+}
+
+.btn {
+  flex: 1;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  font-family: inherit;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: 2px solid transparent;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Deel specific button styling */
+.company-header.deel-header ~ .autofill-form .btn-primary {
+  background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+}
+
+.company-header.deel-header ~ .autofill-form .btn-primary:hover:not(:disabled) {
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+/* PayPal specific button styling */
+.company-header.paypal-header ~ .autofill-form .btn-primary {
+  background: linear-gradient(135deg, #0070ba 0%, #003087 100%);
+}
+
+.company-header.paypal-header ~ .autofill-form .btn-primary:hover:not(:disabled) {
+  box-shadow: 0 4px 12px rgba(0, 112, 186, 0.3);
+  background: linear-gradient(135deg, #005ea6 0%, #002973 100%);
+}
+
+.btn-secondary {
+  background: white;
+  color: #6c757d;
+  border: 2px solid #e1e8ed;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: #667eea;
+  color: #667eea;
+  background: #f8f9ff;
+}
+
+/* No Job Page Styles */
+.no-job-page {
+  text-align: center;
+  padding: 24px;
+  background: white;
+  border-radius: 8px;
+  border: 2px solid #e1e8ed;
+}
+
+.no-job-page h3 {
+  margin-bottom: 16px;
+  color: #6c757d;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.no-job-page p {
+  margin-bottom: 16px;
+  color: #6c757d;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.no-job-page p strong {
+  color: #495057;
+  font-weight: 600;
+}
+
+.no-job-page ul {
+  text-align: left;
+  margin: 16px 0;
+  padding-left: 24px;
+  max-width: 300px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.no-job-page li {
+  margin-bottom: 6px;
+  color: #6c757d;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Scrollbar Styles */
+.popup-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.popup-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.popup-container::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.popup-container::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Animation for field appearance */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Focus styles for accessibility */
+.btn:focus-visible,
+.form-input:focus-visible,
+.form-textarea:focus-visible,
+.form-select:focus-visible,
+.date-picker:focus-visible {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+.radio-option input[type="radio"]:focus-visible {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+/* Content Script Status Styles */
+.content-script-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  margin-top: 8px;
+  padding: 6px 8px;
+  background-color: rgba(255,255,255,0.1);
+  border-radius: 4px;
+}
+
+.content-script-status button {
+  margin-left: auto;
+  padding: 2px 6px;
+  font-size: 10px;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 3px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.content-script-status button:hover {
+  background-color: rgba(255,255,255,0.1);
+}
+
+/* OpenAI specific styles */
+.openai-header {
+  background: linear-gradient(135deg, #10a37f 0%, #1a7f64 100%);
+}
+
+/* Cohere specific styles */
+.cohere-header {
+  background: linear-gradient(135deg, #39C5BB 0%, #2B9F96 100%);
+}
+
+/* Ramp specific styles */
+.ramp-header {
+  background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+}
+
+/* Date picker browser compatibility */
+.date-picker::-webkit-inner-spin-button,
+.date-picker::-webkit-clear-button {
+  display: none;
+}
+
+.date-picker::-moz-focus-inner {
+  border: 0;
+}
+
+/* File input specific styles for different companies */
+.file-input-container.autofill-resume {
+  border-color: #10a37f;
+  background: #f0fdf4;
+}
+
+.file-input-container.autofill-resume:hover {
+  border-color: #059669;
+  background: #ecfdf5;
+}
+
+.file-input-container.autofill-resume .file-help-text {
+  color: #059669;
+}
+
+/* Salary expectations field styling */
+.field-container[data-field="salaryExpectations"] .form-input {
+  font-weight: 500;
+}
+
+.field-container[data-field="salaryExpectations"] .form-input:focus {
+  border-color: #6366F1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+/* Previous work dropdown styling */
+.field-container[data-field="previousDeelWork"] .form-select {
+  border-color: #e5e7eb;
+}
+
+.field-container[data-field="previousDeelWork"] .form-select:focus {
+  border-color: #6366F1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+/* PayPal specific input field styling */
+.field-container[data-field="firstName"] .form-input,
+.field-container[data-field="lastName"] .form-input,
+.field-container[data-field="phone"] .form-input {
+  border-color: #e5e7eb;
+}
+
+.field-container[data-field="firstName"] .form-input:focus,
+.field-container[data-field="lastName"] .form-input:focus,
+.field-container[data-field="phone"] .form-input:focus {
+  border-color: #0070ba;
+  box-shadow: 0 0 0 3px rgba(0, 112, 186, 0.1);
+}
+
+/* PayPal dropdowns styling */
+.field-container[data-field="howDidYouHear"] .form-select,
+.field-container[data-field="country"] .form-select,
+.field-container[data-field="gender"] .form-select {
+  border-color: #e5e7eb;
+}
+
+.field-container[data-field="howDidYouHear"] .form-select:focus,
+.field-container[data-field="country"] .form-select:focus,
+.field-container[data-field="gender"] .form-select:focus {
+  border-color: #0070ba;
+  box-shadow: 0 0 0 3px rgba(0, 112, 186, 0.1);
+}
+
+/* Special styling for required PEP fields */
+.field-container[data-field="relatedToPEP"] label {
+  color: #0070ba;
+  font-weight: 600;
+}
+
+.field-container[data-field="acknowledgementDate"] label {
+  color: #0070ba;
+  font-weight: 600;
+}
+
+/* Field hints for PayPal-specific fields */
+.field-container[data-field="acknowledgementDate"] .field-hint {
+  color: #0070ba;
+}
+
+.field-container[data-field="relatedToPEP"] .field-hint {
+  color: #d97706;
+  font-weight: 500;
+}
+
+.field-container[data-field="firstName"] .field-hint,
+.field-container[data-field="lastName"] .field-hint {
+  color: #059669;
+}
+
+/* Special grid layout for PEP questions to save space */
+.field-container[data-field="relatedToPEP"] .radio-group,
+.field-container[data-field="isPEP"] .radio-group,
+.field-container[data-field="relatedToEmployee"] .radio-group,
+.field-container[data-field="previousEmployee"] .radio-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.field-container[data-field="relatedToPEP"] .radio-option,
+.field-container[data-field="isPEP"] .radio-option,
+.field-container[data-field="relatedToEmployee"] .radio-option,
+.field-container[data-field="previousEmployee"] .radio-option {
+  justify-content: center;
+  text-align: center;
+  padding: 10px 6px;
+}
+
+/* Responsive adjustments */
+@media (max-height: 600px) {
+  .popup-container {
+    max-height: 400px;
+  }
+  
+  .company-header {
+    padding: 12px;
+    margin-bottom: 16px;
+  }
+  
+  .field-container {
+    gap: 4px;
+  }
+  
+  .autofill-form {
+    gap: 12px;
+  }
+  
+  .field-container[data-field="relatedToPEP"] .radio-option,
+  .field-container[data-field="isPEP"] .radio-option,
+  .field-container[data-field="relatedToEmployee"] .radio-option {
+    padding: 8px;
+    font-size: 12px;
+  }
+  
+  .field-container[data-field="relatedToPEP"] .radio-option label,
+  .field-container[data-field="isPEP"] .radio-option label,
+  .field-container[data-field="relatedToEmployee"] .radio-option label {
+    font-size: 12px;
+    line-height: 1.2;
+  }
+}
+
+/* Dark mode support (if needed) */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #1a1a1a;
+    color: #e1e1e1;
+  }
+  
+  .form-input,
+  .form-textarea,
+  .form-select,
+  .date-picker,
+  .radio-option,
+  .file-input-container {
+    background: #2d2d2d;
+    border-color: #404040;
+    color: #e1e1e1;
+  }
+  
+  .no-job-page {
+    background: #2d2d2d;
+    border-color: #404040;
+  }
+  
+  .file-input-container.autofill-resume {
+    background: #1a2e1a;
+    border-color: #10a37f;
+  }
+  
+  .field-container[data-field="resume"] .file-input-container {
+    background: #1a1a2e;
+    border-color: #6366F1;
+  }
+  
+  .paypal-header ~ .autofill-form .field-container[data-field="resume"] .file-input-container {
+    background: #1a1a2e;
+    border-color: #0070ba;
+  }
+}
+
+/* Special styling for work authorization radio group */
+.field-container[data-field="workAuthorization"] .radio-group {
+  gap: 6px;
+}
+
+.field-container[data-field="workAuthorization"] .radio-option {
+  padding: 10px;
+  font-size: 13px;
+}
+
+.field-container[data-field="workAuthorization"] .radio-option label {
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+/* Notice period radio group styling */
+.field-container[data-field="noticePeriod"] .radio-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.field-container[data-field="noticePeriod"] .radio-option {
+  justify-content: center;
+  text-align: center;
+  padding: 10px 8px;
+}
+
+.field-container[data-field="noticePeriod"] .radio-option label {
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Sponsorship radio group styling */
+.field-container[data-field="sponsorship"] .radio-group,
+.field-container[data-field="englishFluency"] .radio-group,
+.field-container[data-field="currentlyAtDeel"] .radio-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.field-container[data-field="sponsorship"] .radio-option,
+.field-container[data-field="englishFluency"] .radio-option,
+.field-container[data-field="currentlyAtDeel"] .radio-option {
+  justify-content: center;
+  text-align: center;
+  padding: 12px 8px;
+}
+
+/* Enhanced styling for long label text in PayPal */
+.field-container[data-field="relatedToPEP"] label,
+.field-container[data-field="relatedToEmployee"] label {
+  line-height: 1.4;
+  font-size: 13px;
+}
+
+/* Success state styling for PayPal */
+.message.success:contains("PayPal") {
+  background: #e6f7ff;
+  color: #0070ba;
+  border-color: #91d5ff;
+}
+
+/* Error state styling for PayPal */
+.message.error:contains("PayPal") {
+  background: #fff2f0;
+  color: #cf1322;
+  border-color: #ffccc7;
+}
+
+/* Hover and focus animations */
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus,
+.date-picker:focus {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.15);
+}
+
+.radio-option:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.file-input-container:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);
+}
+/* Qualcomm specific header styling */
+.company-header.qualcomm-header {
+  background: linear-gradient(135deg, #d62d20 0%, #a91d14 100%);
+}
+
+/* Qualcomm button styling */
+.company-header.qualcomm-header ~ .autofill-form .btn-primary {
+  background: linear-gradient(135deg, #d62d20 0%, #a91d14 100%);
+}
+
+.company-header.qualcomm-header ~ .autofill-form .btn-primary:hover:not(:disabled) {
+  box-shadow: 0 4px 12px rgba(214, 45, 32, 0.3);
+  background: linear-gradient(135deg, #c12518 0%, #961812 100%);
+}
+
+/* Qualcomm specific radio styling */
+.company-header.qualcomm-header ~ .autofill-form .radio-option:hover {
+  border-color: #d62d20;
+  background: #fef2f2;
+}
+
+.company-header.qualcomm-header ~ .autofill-form .radio-option:has(input[type="radio"]:checked) {
+  border-color: #d62d20;
+  background: #fef2f2;
+}
+
+.company-header.qualcomm-header ~ .autofill-form .radio-option input[type="radio"]:checked + label {
+  color: #d62d20;
+}
+
+/* Qualcomm file input styling */
+.company-header.qualcomm-header ~ .autofill-form .file-input-container {
+  border-color: #d62d20;
+  background: #fef2f2;
+}
+
+.company-header.qualcomm-header ~ .autofill-form .file-input-container:hover {
+  border-color: #a91d14;
+  background: #fef2f2;
+}
+/* Vercel-specific header styling */
+.vercel-header {
+  background: linear-gradient(135deg, #000000 0%, #333333 100%);
+  color: white;
+}
+
+/* Checkbox group styling */
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.checkbox-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid #e1e5e9;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.checkbox-option:hover {
+  background-color: #f8f9fa;
+}
+
+.checkbox-option input[type="checkbox"] {
+  margin: 0;
+  margin-top: 2px;
+}
+
+.checkbox-option label {
+  margin: 0;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1.4;
+  flex: 1;
+}
+
+.selected-values {
+  background-color: #f8f9fa;
+  border: 1px solid #e1e5e9;
+  border-radius: 4px;
+  padding: 8px;
+  font-size: 12px;
+  color: #666;
+  margin-top: 8px;
+}
+.novo-header {
+  background: linear-gradient(135deg, #00D4AA 0%, #00B894 100%);
+  color: white;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0, 212, 170, 0.2);
+}
+
+.novo-header h3 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.novo-header p {
+  margin: 0;
+  opacity: 0.9;
+  font-size: 14px;
+}
